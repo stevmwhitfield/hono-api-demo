@@ -2,12 +2,14 @@ import process from 'node:process';
 import { serve } from '@hono/node-server';
 import { closeDb, connectDb } from '@/clients/db.js';
 import { env } from '@/config/env.js';
+import { newTaskRepository } from '@/features/tasks/tasks.repository.js';
 import { pinoLogger as log } from '@/middleware/logger.js';
 import { purgeExpiredRateLimitBuckets } from '@/middleware/rate-limiter.js';
 import { app } from './app.js';
 
 async function run(): Promise<void> {
-    await connectDb();
+    const db = await connectDb();
+    await newTaskRepository(db).ensureIndexes();
 
     const server = serve({ fetch: app.fetch, port: env.PORT, hostname: env.HOST }, (info) => {
         log.info({ port: info.port, host: env.HOST }, `Server is running on http://${env.HOST}:${info.port}`);

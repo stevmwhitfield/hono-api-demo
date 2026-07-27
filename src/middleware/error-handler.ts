@@ -13,7 +13,7 @@ export const errorHandler: ErrorHandler<Env> = (err, c) => {
     let errorBody: ErrorBody;
     if (err instanceof HTTPException) {
         errorBody = { error: { message: err.message, requestId } };
-        c.json(errorBody, err.status);
+        return c.json(errorBody, err.status);
     }
 
     log.error({ err }, 'unhandled error');

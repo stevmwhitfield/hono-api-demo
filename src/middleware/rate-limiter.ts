@@ -1,4 +1,5 @@
 import type { Context, Env, MiddlewareHandler } from 'hono';
+import { getConnInfo } from '@hono/node-server/conninfo';
 import { HTTPException } from 'hono/http-exception';
 import { StatusCodes } from 'http-status-codes';
 import { env } from '@/config/env.js';
@@ -9,7 +10,7 @@ interface WindowState {
 }
 
 function resolveClientKey(c: Context<Env>) {
-    return (c.req.header('x-forwarded-for') ?? 'anonymous');
+    return getConnInfo(c).remote.address ?? 'unknown';
 }
 
 const buckets = new Map<string, WindowState>();

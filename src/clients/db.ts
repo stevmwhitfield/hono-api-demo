@@ -14,7 +14,7 @@ export async function connectDb(): Promise<Db> {
         return db;
     }
 
-    client = new MongoClient(uri, { maxPoolSize: 10, serverSelectionTimeoutMS: 5000 });
+    client = new MongoClient(uri, { maxPoolSize: 20, serverSelectionTimeoutMS: 5000 });
     try {
         await client.connect();
     } catch (err) {

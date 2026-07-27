@@ -9,6 +9,7 @@ import { secureHeaders } from 'hono/secure-headers';
 import { timeout } from 'hono/timeout';
 import { timing } from 'hono/timing';
 import { ReasonPhrases, StatusCodes } from 'http-status-codes';
+import { env } from '@/config/env.js';
 import { healthRouter } from '@/features/health/health.route.js';
 import { indexRouter } from '@/features/index/index.route.js';
 import { tasksRouter } from '@/features/tasks/tasks.route.js';
@@ -43,13 +44,15 @@ function createApp() {
     app.route('/api/v1/tasks', tasksRouter);
 
     // Test routes for error handling
-    app.get('/error', () => {
-        throw new HTTPException(StatusCodes.IM_A_TEAPOT, { message: ReasonPhrases.IM_A_TEAPOT });
-    });
+    if (env.NODE_ENV === 'test') {
+        app.get('/error', () => {
+            throw new HTTPException(StatusCodes.IM_A_TEAPOT, { message: ReasonPhrases.IM_A_TEAPOT });
+        });
 
-    app.get('/boom', () => {
-        throw new HTTPException(StatusCodes.SERVICE_UNAVAILABLE, { message: ReasonPhrases.SERVICE_UNAVAILABLE });
-    });
+        app.get('/boom', () => {
+            throw new HTTPException(StatusCodes.SERVICE_UNAVAILABLE, { message: ReasonPhrases.SERVICE_UNAVAILABLE });
+        });
+    }
 
     // -- OpenAPI docs + Scalar reference -----------------------------------------------------------------------------
     app.doc31('/doc', {
