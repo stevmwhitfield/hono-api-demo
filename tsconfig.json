@@ -1,0 +1,28 @@
+{
+    "compilerOptions": {
+        "target": "es2025",
+        "rootDir": "./src",
+        "module": "NodeNext",
+        "moduleResolution": "nodenext",
+        "paths": {
+            "@/*": ["./src/*"]
+        },
+        "types": ["node"],
+        "strict": true,
+        "exactOptionalPropertyTypes": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitOverride": true,
+        "noImplicitReturns": true,
+        "noUncheckedIndexedAccess": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "declaration": true,
+        "declarationMap": true,
+        "outDir": "./dist",
+        "sourceMap": true,
+        "forceConsistentCasingInFileNames": true,
+        "verbatimModuleSyntax": true,
+        "skipLibCheck": true
+    },
+    "exclude": ["node_modules"]
+}

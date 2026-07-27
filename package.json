@@ -1,0 +1,35 @@
+{
+    "name": "hono-api",
+    "type": "module",
+    "version": "1.0.0",
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc",
+        "start": "node dist/index.js",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "typecheck": "tsc --noEmit",
+        "check": "npm run typecheck && npm run lint",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "@hono/node-server": "^2.0.11",
+        "@hono/zod-openapi": "^1.5.1",
+        "@scalar/hono-api-reference": "^0.11.11",
+        "hono": "^4.12.32",
+        "http-status-codes": "^2.3.0",
+        "mongodb": "^7.5.0",
+        "pino": "^10.3.1",
+        "zod": "^4.4.3"
+    },
+    "devDependencies": {
+        "@antfu/eslint-config": "^9.2.0",
+        "@types/node": "^26.1.1",
+        "eslint": "^10.7.0",
+        "eslint-plugin-format": "^2.0.1",
+        "pino-pretty": "^13.1.3",
+        "tsx": "^4.23.0",
+        "typescript": "^6.0.3",
+        "vitest": "^4.1.10"
+    }
+}
